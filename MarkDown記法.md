@@ -12,6 +12,8 @@
 ```
 HelloWorld
 ```
+"```ruby:qiita.rbではじめる"
+
 ```ruby:qiita.rb
 puts 'The best way to log and share programmers knowledge.'
 ```
@@ -19,4 +21,7 @@ puts 'The best way to log and share programmers knowledge.'
 ## 打ち消し線
 打ち消し線を使うには ~~ で囲みます。 ~~打ち消し~~
 
+## 折りたたみ
 <details><summary>Qiita(キータ)は、プログラマのための技術情報共有サービスです。</summary>詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細詳細
+
+## 
