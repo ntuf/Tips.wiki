@@ -26,3 +26,10 @@ puts 'The best way to log and share programmers knowledge.'
 ## 画像を貼り付ける
 ```<img src="http://i.imgur.com/Jjwsc.jpg" alt="エビフライトライアングル" title="サンプル">```
 <img src="http://i.imgur.com/Jjwsc.jpg" alt="エビフライトライアングル" title="サンプル">
+
+|タイトル|センタリング|
+|:--||
+
+```
+ a
+ ```
