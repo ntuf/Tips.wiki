@@ -27,9 +27,7 @@ puts 'The best way to log and share programmers knowledge.'
 ```<img src="http://i.imgur.com/Jjwsc.jpg" alt="エビフライトライアングル" title="サンプル">```
 <img src="http://i.imgur.com/Jjwsc.jpg" alt="エビフライトライアングル" title="サンプル">
 
-|タイトル|センタリング|
-|:--||
-
+## エスケープ
 ```
- a
- ```
+\マークダウン記号
+```
