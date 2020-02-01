@@ -1,23 +1,23 @@
-■特徴
-・関数型言語
-・JVM(Java Virtual Machine )で動く
-・サービス
-　国内
-　・SmartNews
-　・Chatwork
-　海外
-　・Twitter
-　・Linkdin（リンクトイン）世界最大のビジネス特化型SNS
+■特徴<BR>
+・関数型言語<BR>
+・JVM(Java Virtual Machine )で動く<BR>
+・サービス<BR>
+　国内<BR>
+　・SmartNews<BR>
+　・Chatwork<BR>
+　海外<BR>
+　・Twitter<BR>
+　・Linkdin（リンクトイン）世界最大のビジネス特化型SNS<BR>
+<BR>
+■環境構築<BR>
+JavaJDKのインストール<BR>
 
-■環境構築
-JavaJDKのインストール
+インストール確認<BR>
+$ java -version<BR>
 
-インストール確認
-$ java -version
+sbtをインストール<BR>
+$ brew install sbt<BR>
 
-sbtをインストール
-$ brew install sbt
-
-インストール確認
-$ sbt sbtVersion
+インストール確認<BR>
+$ sbt sbtVersion<BR>
 
