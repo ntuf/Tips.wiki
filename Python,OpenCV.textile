@@ -1,3 +1,67 @@
+さてどうするか。ピクトグラムを自動生成する。python opencv　の書籍を西図書館で受け取りで予約してみるから16:20LDもみてみたい。
+python opencvのプログラムを調べてみる
+
+様々な機能があるので、OpenCV-Python Tutorials
+で調べてみるそもまま使えるのがあるかもしれない。python をインストールするにはanaconda miniconda?パッケージが把握できなくなるのかも。
+「自分の開発しているコードが依存しているライブラリもわからなくなります。いざどこかにデプロイしよう、と思ってもAnacondaにはデフォルトで多くのライブラリがインストールされているのでどのライブラリに依存しているのかわからなくなります。」
+minicondaで行こう。
+python3.7をここからダウンロードhttps://conda.io/en/latest/miniconda.html
+
+bash Miniconda3-latest-MacOSX-x86_64.sh
+インストール完了。
+bash再起動conda listでインストールを確認
+
+夜
+pip install opencv-pythonでopencvをインストール
+
+そういえば本当にpythonでいいんだっけ？どんなアプリにしたい？画像色々選ぶのでやっぱりパソコンの方がいいのか？それともアプリにするのか？swiftでOpenCVを使えるようにしたいのではないのか？裏方のツールだからPCのアプリでいい。macosアプリを売ることはできるのか？売らなくていい。自分が操作したいだけだからコンソールアプリか？それでいい。
+画像を読み込ませるところまで行ったが動いているのかよくわからない実際にピクトグラム画像とかで試したらいいのだろうか。
+「python opencv findContours」とかで検索
+https://github.com/mrgloom/Face-Swap気になるがよくわからない
+特徴点検出？http://ishidate.my.coocan.jp/opencv_11/opencv_11.htm
+これがいいのかもしれない特徴点検出（Feature Detectorを使う）
+こんなのもあるのかOpenCVで画像の特徴抽出・マッチングを行うhttp://whoopsidaisies.hatenablog.com/entry/2013/12/07/135810
+その中で
+特徴点を自動で抽出して、マッチングしてマッチング箇所を繋いでモーフィングのマーカーにする。できるの？だいぶ遠い気がする。もっと直接的なものはできないのか。opencvの顔認識とモーフィングをそのまま実行したらどうなる？
+「「顔検出といえばOpenCV」というイメージだったので、とりあえず触ってみたのですが、真正面を向いている顔でないと検出精度がかなり低かったので、機械学習のC++、Pythonライブラリ「dlib」を使うことにしました。」とあるので、dlibも使ってみる？まずOpenCVだけでやってみて、制度が足らなければdlibも導入してみる。
+OpenCVで平均顔を作るチュートリアル
+https://medium.com/@NegativeMind/opencv%E3%81%A7%E5%B9%B3%E5%9D%87%E9%A1%94%E3%82%92%E4%BD%9C%E3%82%8B%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB-94c48a5cd1f8
+
+これで平均画像を作ってしまえばいいのかもしれないでもこれもdlib使っている。
+たいがいdlib使えばいいのかも
+インストール方法がよくわからないがpip install dlibかな？
+たはよく読んでいないエラーがでた
+CMake must be installed to build the following extensions: dlib
+以下で解決https://qiita.com/Uejun/items/54492ed9317d3a79f517
+brew install cmake
+インストール成功再度dlib入れてみる成功
+https://github.com/pokohide/wanna_be_beanでとりあえず落として動かせるか試すか
+
+./shape_predictor_68_face_landmarks.datがないと怒られたダウンロードして配置。なんか動いたっぽい22:00〜25:00
+2/26 14:00から画像ができていないなと思ったら、出力用のフォルダがないためでした。〜14:30
+障害者ピクトグラム、アイコダウンロードして動かしてみるが、マッチングしないので何も起こらない。特徴点検出を図像にできるようなのがあったような。
+画像の特徴点を抽出するhttps://qiita.com/fukuit/items/546f19d2abf98eccd3e7
+これも試してみて、
+使えるところうまくマージすれば終わりではないか動作はmatplotlib（データ可視化）が必要pip install matplotlibでインストール
+完了再度実行エラーエラー調べるhttps://qiita.com/Gen6/items/78d83d117ef67e0d53c2
+エラーでイラベルトいっぱいでてくる
+python -c "import matplotlib;print(matplotlib.matplotlib_fname()
+で出力されるパスの#backend: macosxbackend: Tkaggと修正すればOKらしい（意味はわかっていない）
+今度はまた別のエラーhttp://danglingfarpointer.hatenablog.com/entry/2016/01/21/235921
+
+brewを使っているが、ずっとpipを使ってきたのでpipで行きたいところ。cmakeでbrewも使っているのか。どっちでもいいのか？pip install opencv-python
+オプションつkればいいのか？pip install opencv-python --with-contrib --with-python3 やっぱりオプショｎを認識できないのでbrewでオプション指定してopencvを入れ直す
+brew install opencv3 --with-contrib --with-python3
+
+あれ？オプションを認識しないまた調べてみるhttps://qiita.com/pakio/items/3862a4add3c4b4b7335fpip install opencv-contrib-python再実行また別のエラーerror: (-213:The function/feature is not implemented) This algorithm is patented and is excluded in this configuration; Set OPENCV_ENABLE_NONFREE CMake option and rebuild the library in function 'create'
+
+error: (-213:The function/feature is not implemented) This algorithm is patented and is excluded in this configuration; Set OPENCV_ENABLE_NONFREE CMake option and rebuild the library in function 'create'
+
+
+■pip install matplotlib
+
+cmakeでコンパイルすればいいのか？
+
 brew install opencv3 --HEAD<br>
 結局動かない<br>
 pip install opencv-contrib-python<br>
