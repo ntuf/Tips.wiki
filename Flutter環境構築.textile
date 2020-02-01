@@ -32,7 +32,7 @@ export PATH="$PATH:/Users/ntuf/flutter/bin"
 vi ~/.bash_profile
 	現在行の次に行挿入。
 入力
-# Add Flutter
+'# Add Flutter
 export FLUTTER="/(flutterへのpath)/flutter/bin"
 export PATH=$FLUTTER:$PATH
 　編集モードからesc
