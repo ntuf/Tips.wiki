@@ -1,8 +1,8 @@
 GoFのデザインパターンクラスベース言語を対象としている<br>
 ちなみにGoF（ゴフ）は以下の全23パターン<br>
 
-Abstract Factory<br>
-関連する部品を組み合わせて製品を作る<br>
+|Abstract Factory|
+関連する部品を組み合わせて製品を作る|
 Builder<br>
 複雑なインスタンスを組み立てる<br>
 Factory Method<br>インスタンス作成をサブクラスにまかせる<br>
