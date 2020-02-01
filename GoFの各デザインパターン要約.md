@@ -15,7 +15,7 @@ Facade|シンプルな窓口|
 Flyweight|同じものを共有して無駄をなくす|
 Proxy|必要になってから作る|
 Chain of Responsibility|責任のたらい回し|
-Command	命令をクラスにする|
+Command|命令をクラスにする|
 Interpreter|文法規則をクラスで表現する|
 Iterator|1つ1つ数え上げる|
 Mediator|相手は相談役1人だけ|
