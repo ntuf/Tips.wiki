@@ -42,9 +42,18 @@ https://pandanote.info/?p=1798<BR>
 ・Eclipseのインストール<BR>
 ・Scala IDE for Eclipseを追加する<BR>
 　・Eclipseを起動<BR>
-　・「Scala IDE for Eclipse」のページにアクセスしアップデート用のURLとして記載されているURLをコピー<BR>
+　・「Scala IDE for Eclipse」のページにアクセスし”update sites”のリンククリック<BR>
+　・アップデート用のURLとして記載されているURLをコピー<BR>
 　・Eclipseのワークベンチのメニューバーから「Help」→「Install New Software」を選択<BR>
 　・Work with:にURLをペースト<BR>
-
+　・インストール可能なソフトウェアの一覧がInstallウィザード上に表示されますので、<BR>
+　　「Select All」ボタンを押してすべてのソフトウェアを選択後、「Next」ボタンを押します。<BR>
+　・「Install Detail」ページが表示されますので、「Next」ボタンを押します。<BR>
+　・「Review Licences」ページが表示されますので、「I accept the terms of the license agreements」のラジオボタンをチェックして、<BR>
+　　「Next」ボタンを押します。すると、Installウィザードが消えて、インストールが開始されます。<BR>
+　・インストールが完了すると、Eclipseの再起動を促すポップアップが表示されますので、「Restart Now」ボタンを押します。<BR>
+　　Eclipseの再起動後、Eclipseのワークベンチのメニューバーから「File」→「New」→「Project」を選択します。<BR>
+　　すると、「New Project」ウィザードの「Select a wizard」ページが表示されますので、<BR>
+　　「Scala Wizards」が追加されていれば、インストールは成功です。
 
 
