@@ -1,0 +1,46 @@
+■環境構築
+パスを通す
+$  export PATH="$PATH:/Users/ntuf/flutter/bin"
+
+“idevice_id”は、開発元を検証できないため開けません。
+このアプリケーションにマルウェアが含まれていないことを検証できません。
+$ sudo xattr -d com.apple.quarantine /Users/ntuf/flutter/bin/cache/artifacts/libimobiledevice/idevice_id
+
+"ideviceinfo"の警告がでた
+$ sudo xattr -d com.apple.quarantine /Users/ntuf/flutter/bin/cache/artifacts/libimobiledevice/ideviceinfo
+
+✗ Android licenses not accepted.  To resolve this, run: flutter doctor
+      --android-licenses
+$ flutter doctor --android-licenses
+
+✗ Flutter plugin not installed; this adds Flutter specific functionality.
+https://qiita.com/mkosuke/items/7957e71968aefc6558be
+
+Android Studio > Preferences > Plugins
+- [Install JetBrains plugin]から[Dart]をインストール
+- [Browse Repositories]から[Flutter]をインストールリスタート
+
+✗ Flutter extension not installed; install from
+      https://marketplace.visualstudio.com/items?itemName=Dart-Code.flutter
+URLからインストールした
+
+flutter doctorの×を全部潰せた
+
+パスを永続的に変更してみる
+export PATH="$PATH:/Users/ntuf/flutter/bin"
+
+vi ~/.bash_profile
+	現在行の次に行挿入。
+入力
+# Add Flutter
+export FLUTTER="/(flutterへのpath)/flutter/bin"
+export PATH=$FLUTTER:$PATH
+　編集モードからesc
+：wq
+	セーブして終了パスが通った。
+試しにプロジェクトを作ってみる
+flutter create myapp
+
+動かしてみる
+cd myapp
+$ flutter run -d all
