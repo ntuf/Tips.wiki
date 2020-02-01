@@ -9,6 +9,9 @@ Flux<br>
 Redux<br>
 Micro View Controller <br>
 
+■RxSwiftってなに？<br>
+非同期イベントを受け取るための枠組み」を提供してくれるライブラリ<br>
+https://qiita.com/usamik26/items/444d6dd7386b2949c06b<br>
 
 ■なぜMVCから脱却したいのか?<br>
 ViewControllerの肥大化<br>
