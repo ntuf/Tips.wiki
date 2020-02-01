@@ -16,7 +16,8 @@
 　　　　Reactを使ったことのある人にとって学習コストが低い
 　　　・Instagram、AirBnb、Uber、Skypeなどでも使われています。
 　・Flutter：　製造元Google
-　　　言語：　　Dart(Javascriptに近い)
+　　　言語：　　Dart(Java,Javascriptに近い)
+
 Q：React NativeやFlutterはWebにも対応らしいが、
 　　どういうことか？→React Native for WebとかFlutter for Webなどあるらしい。
 　JSX や XAML などの DSL(Domain Specific Language) を使用する場合もあります。
