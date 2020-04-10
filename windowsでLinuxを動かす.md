@@ -23,3 +23,4 @@ https://slacknotebook.com/os-dual-boot-is-a-bad-idea/
 市販PCの性能向上と仮想化技術の普及により、OSのマルチブート化はむしろ時代遅れになりつつあると私は考える。
 まだまだ発展途上ではあるがWSL (Windows Subsystem for Linux)といったツールの開発も行われているので今後どんどん不要になっていきそうだ。
 
+20H1
