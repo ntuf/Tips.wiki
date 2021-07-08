@@ -81,9 +81,21 @@ ISS、KPQが気になる。
 
 ３次元点群を２次元で特徴点を見つけ出す手法も比較しているからできないことはないらしい。
 
-「もう1つのアプローチ群は，3次元点群の2次元表現（レンジ画像，強度画像など）上で特徴点を抽出し，その範囲情報に基づいて3次元座標を検索するものである．SIFT (Scale-Invariant Feature Transform) (Lowe, 2004)、SURF (Speeded-Up Robust Features) (Bay et al., 2008)、ORB (Oriented FAST and Rotated BRIEF) (Rublee et al., 2011)などの標準的な2次元特徴検出・記述法は、地上レーザースキャン間のレジストレーションに使用されていた（Urban and Weinmann, 2015）。これらは、多数の特徴点を抽出するが、識別性と再現性は低い。RANSACを使用して間違った割り当てを取り除くことができるとしても、大量のミスマッチなポイントはレジストレーションに悪影響を及ぼすだろう。そのため、少ない数の特徴点を高い品質で得ることが大きな目的となる。」
+「もう1つのアプローチ群は，3次元点群の2次元表現（レンジ画像，強度画像など）上で
+特徴点を抽出し，その範囲情報に基づいて3次元座標を検索するものである．
+SIFT (Scale-Invariant Feature Transform) (Lowe, 2004)、
+SURF (Speeded-Up Robust Features) (Bay et al., 2008)、
+ORB (Oriented FAST and Rotated BRIEF) (Rublee et al., 2011)などの
+標準的な2次元特徴検出・記述法は、地上レーザースキャン間のレジストレーションに
+使用されていた（Urban and Weinmann, 2015）。
+これらは、多数の特徴点を抽出するが、識別性と再現性は低い。
+RANSACを使用して間違った割り当てを取り除くことができるとしても、
+大量のミスマッチなポイントはレジストレーションに悪影響を及ぼすだろう。
+そのため、少ない数の特徴点を高い品質で得ることが大きな目的となる。」
 
 
 https://act.usc.edu/publications/Boroson_ICRA2019.pdf
 他にもHarris ISS KPQ KPQ-SI NARF
 3Dの特徴点検出となるとこれらになるのだろう。
+
+なかな道が遠い。
