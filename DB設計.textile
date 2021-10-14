@@ -1,0 +1,10 @@
+必須<br>
+state BOOLEAN DEFAULT TRUE,<br>
+created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,<br>
+updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,<br>
+<br>
+stateはレコードの状態(on/off)でやる。deleteはサーバ負荷が高いため。<br>
+
+
+
+
