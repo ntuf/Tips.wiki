@@ -1,0 +1,39 @@
+■ masterからdevelopの作成
+
+$ git branch #現在の位置がmasterブランチか確認
+$ git branch develop #develop作成
+$ git checkout develop #developへの移動
+$ git push origin develop #remoteに反映
+
+■ feature ブランチの作成
+
+$ git branch #現在の位置がdevelopブランチか確認
+$ git branch feature/xxxxx #feature作成
+$ git checkout feature/xxxxx #移動
+
+#ソースコードの修正後
+
+$ git add . # サブディレクトリも含めたファイルをインデックス領域へアップ
+$ git commit -m "message" # ローカルリポジトリへコミット
+$ git push origin feature/xxxxx # featureブランチの内容をoriginへアップロード
+
+■ developへのマージ
+
+$ git checkout develop # featureブランチからdevelopへ移動
+$ git merge feature/xxxxx # featureブランチをdevelopへマージ
+$ git push origin develop #リモートへdevelopマージを反映させる
+$ git branch -d feature/xxxxx # featureブランチ削除
+
+
+■master へのマージ
+
+$ git checkout master # masterブランチへ移動
+$ git merge develop # developブランチをmasterブランチに取り込む
+$ git push origin master # featureブランチの内容をoriginへアップロード
+
+
+ーーー
+■間違ったブランチを消す
+git log --oneline  #過去の一覧
+git reset --hard xxxxxxx #commitidを指定してそこまで戻る
+git push -f origin develop # リモートへの反映
