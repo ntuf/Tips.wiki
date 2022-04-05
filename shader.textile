@@ -1,0 +1,37 @@
+
+
+■WebGL
+ウェブブラウザで3次元コンピュータグラフィックスを表示させるための標準仕様
+
+■GLSL
+OpenGL シェーディング言語
+C言語をベースとした高レベルシェーディング言語
+記述言語
+
+■HLSL(High Level Shading Language)
+DirectX 高レベルシェーディング言語
+DirectXとの親和性が高い
+
+
+・UnityでGLSLを動かせるか？
+  GLSLのファイルをアセットで指定する。
+
+・UnityとProcessing
+→Unicessing というアセットがあって、Processingのコードを
+ Unityに移植することができるらしい。
+
+・Unityとp5.js
+→p5.jsからは直接移植は無理っぽいなので、
+ processingに書き換えてUnicessingで変換したほうがいいのかも
+
+・Processingからp5.jsへ移植するには
+　java（っぽい言語）をjavascriptに変換する。
+  Processing にはPythonで記述することもできる。
+
+・Processing でGLSLを動かせるか？
+　GLSLを別ファイルにして呼び出す様にすれば使える。
+　
+Processing や p5.jsでもGLSLを使うことができる。
+
+■p5.js
+クリエイティブ・コーディング用のJavaScriptライブラリ
