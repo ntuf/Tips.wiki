@@ -17,7 +17,31 @@ $ git add . # サブディレクトリも含めたファイルをインデック
 $ git commit -m "message" # ローカルリポジトリへコミット
 $ git push origin feature/xxxxx # featureブランチの内容をoriginへアップロード
 
-■ developへのマージ
+
+■ developへのマージ②
+別のチームメンバーが新機能A（feature/A）を担当
+自分が新機能B（feature/B）を実装した場合、
+Aを先にdevelopにマージされた場合、3択がある。
+
+1. そのまま気にせずdevelopにマージ（✖️）
+　コンフリクトがあった場合解消しないといけない。
+　ビルドが通らない場合が
+2. 最新のdevelopをfeature/Bブランチに取り込んでからdevelopにマージ（△）
+　　ブランチBにいる状態で
+   $ git fetch　# developブランチの最新コミットをローカルに取得する
+   $ git merge origin/develop # 最新のdevelopの内容をfeature/Bブランチに取り込む
+   　(ここで一回コンフリクトが起きていないか確認とビルドが通るか、動作確認で問題ないか)
+　　$ git push # origin/feature/Bブランチに反映
+　→gitのログはあまり綺麗にならない
+3.最新のdevelopにrebaseしてからマージする（○）
+　　ブランチBにいる状態で
+　　$ git fetch # developブランチの最新コミットをローカルに取得する
+　　$ git rebase develop # feature/B作成時の分岐点をdevelopに移動（再定義）する
+　　　(ここで一回コンフリクトが起きていないか確認とビルドが通るか、動作確認で問題ないか)
+　　$ git push -f origin feature/B # origin/feature/Bブランチに反映する
+
+
+■ developへのマージ①
 
 $ git checkout develop # featureブランチからdevelopへ移動
 $ git merge feature/xxxxx # featureブランチをdevelopへマージ
@@ -37,3 +61,4 @@ $ git push origin master # featureブランチの内容をoriginへアップロ�
 git log --oneline  #過去の一覧
 git reset --hard xxxxxxx #commitidを指定してそこまで戻る
 git push -f origin develop # リモートへの反映
+
