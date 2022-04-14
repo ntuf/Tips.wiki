@@ -1,0 +1,22 @@
+UnityでAndroid実機ステップ実行
+
+
+PCと実機を繋ぐ
+
+UnityのProjectSettingsで
+DevelopmentBuildにチェック
+ScriptDebuggingにチェック
+
+BuildAndRunで実行する
+
+VisulaStudioを起動する
+アタッチしたいプロジェクトを開く
+実行 > プロセスにアタッチ　を選択
+デバッガーをUnityデバッガーを選択する
+UnityPlayerでアプリの名称で探して選択してアタッチが開始
+
+ブレークポイントに止まる。
+
+注意)
+同一のWifiネットワーク上である必要がある。
+ネットワーク経由でアタッチする為。
