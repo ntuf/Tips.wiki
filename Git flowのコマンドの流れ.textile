@@ -1,4 +1,11 @@
-■最初
+■■git初期設定
+■.DS_Store　を対象から除外
+$ vi ~/.gitignore_global
+以下を追加
+.DS_Store
+$ ntf-MacBook:~ ntuf$ git config --global core.excludesfile ~/.gitignore_global #設定を反映
+
+■プロジェクト最初
 プロジェクトディレクトリの作成
 .gitignoreファイルの作成
 $ touch .gitignore
@@ -9,7 +16,7 @@ $ git init
 $ git branch -m master main
 
 最初のコミットをする
-$ git commit "initial commit."
+$ git commit -m "initial commit."
 
 # 先ほど作成したGitHubリポジトリのURLをコピー&ペーストして、リモートブランチとして設定
 git remote add origin https://github.com/your-name/project-name.git
@@ -17,12 +24,14 @@ git remote add origin https://github.com/your-name/project-name.git
 # ローカルのファイルをアップロード
 git push -u origin main
 
-■ mainからdevelopの作成
+・ mainからdevelopの作成
 
 $ git branch #現在の位置がmainブランチか確認
 $ git branch develop #develop作成
 $ git checkout develop #developへの移動
 $ git push origin develop #remoteに反映
+
+
 
 ■ feature ブランチの作成
 
@@ -77,7 +86,6 @@ $ git push origin main # featureブランチの内容をoriginへアップロー
 
 ーーー
 ■間違ったブランチを消す
-git log --oneline  #過去の一覧
-git reset --hard xxxxxxx #commitidを指定してそこまで戻る
-git push -f origin develop # リモートへの反映
-
+$ git log --oneline  #過去の一覧
+$ git reset --hard xxxxxxx #commitidを指定してそこまで戻る
+$ git push -f origin develop # リモートへの反映
