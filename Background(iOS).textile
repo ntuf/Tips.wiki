@@ -1,0 +1,33 @@
+Background1選定の制約
+
+・バッテリー消費の考慮
+・パフォーマンス　メインアプリとのバランス
+・プライバシー　ユーザーに明示
+・制限時間
+・実行されない時もある
+・ユーザー許諾が必要
+
+Background には 3種類ある
+
+Background App Reflesh Task (iOS13+)
+・BackgroundFetchの後継
+・OSの判断で定期的に実行
+・実行時間が30秒まで
+・実行間隔を指定できる
+・一日を通してアプリを最新にできる
+
+Background Notification (iOS7+)
+・サーバー経由で通知を送信して実行
+・通知の許諾の必要がない
+・実行時間が30秒
+・Foreground時は必ず実行
+・バッテリー・通信状況によって実行される
+
+Background Transfer Service (iOS7+)
+・URLSession の Background mode
+・大きなファイル向けの通信
+・アプリと別プロセスでOSが実行（制限時間なし）
+・Background Push 経由でリクエストも可
+
+
+
