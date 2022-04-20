@@ -1,4 +1,111 @@
-Background1選定の制約
+各種Background Mode
+
+
+■Background Task Completion(iOS4+)
+　別名Executing Finite-Length Tasks
+
+・用途：処理の途中でアプリをバックグラウンドにされてしまった時の対処
+　　　　主にユーザー起動のリクエストが当てはまる
+      フォアグラウンドで終わらない処理をできるだけ続けたい場合に使う
+・バックグラウンドタスクを開始するのではなく、フォアグラウンド処理を継続可能にさせる。
+・ユーザーにアプリをkillされると実行が止まる
+・実行可能時間：
+   10分間(〜iOS6)
+   最長3分間（iOS7〜）
+   　iPhone11Pro iOS13では30sec（環境によって変わる）
+・あらかじめ延長時間が決まっている場合に使える
+　（終了時にendBackgroundTaskを呼び出す必要があるため）
+　　　バックグラウンド処理の完了後に再度バックグラウンドを呼んで
+　　　無限に呼んでも実行時間は延長されない。
+・実装：
+　　・beginBackgroundTaskWithExpirationHandlerで追加実行時間をリクエストする
+　　・endBackgroundTaskで途中終了した場合の処理を書く
+
+
+■Remote Push Notification(-i0S6) / 
+ Background Notification (Silent Push) (iOS7+) 
+
+・用途：不定期にコンテンツを受け取る
+・Remote Push Notificationの後継
+・サーバー経由で通知を送信して実行
+・通知の許諾の必要がない
+・実行可能時間：　30秒
+・Foreground時は必ず実行(即時で実行されないことも多い)
+・バッテリー・通信状況によって実行される
+・実装：
+　　・Background modes : Remote notifications
+　　・通知を受け取った際に起動する、didReceiveRemoteNotificationに処理を実装しておく
+
+
+■Background Transfer (Background　URLSession) (iOS7+)
+
+・用途：大きなサイズの画像や動画をアップロードするときにユーザを待たせないために実行
+　　　　アプリを閉じてもアップロードできる様にするアプリがサスペンドしたり終了した後でも、
+　　　　ネットワークリクエスト（ダウンロードやアップロード）をバックグラウンドで継続させることができる
+・BackgroundURLSession(バックグラウンドで通信できるクラス)を用いる
+・HTTP/Sでのみ通信が可能
+・大きなファイル向けの通信
+・アプリと別プロセスでOSが実行
+・実行可能時間：　制限時間なし
+・Background Fetch, Silent Push と組み合わせることも可能
+　　SilentPushで端末を起こす　→　大容量のファイルをBackgroudTransferで同期
+　　→　完了したらLocalNotificationで通知する
+・Object Body のサイズは、100 MB まで
+・実装：（ダウンロードの場合）
+　　・NSURLSessionConfiguration の作成
+　　・NSURLSession の作成
+　　・NSURLSessionDownloadTask の作成
+　　・作成したタスクをresume する(通信を開始する)
+　　・ダウンロードが完了したデータを取り出す
+　　　　タスクが終了した際に呼び出される以下に取得後の処理を実装する
+　　　　　バックグラウンドでセッションが完了した 
+　　　　　　application:handleEventsForBackgroundURLSession:completionHandler: (UIApplicationDelegate)
+　　　　　ダウンロード完了 
+　　　　　　URLSession:downloadTask:didFinishDownloadingToURL: (NSURLSessionDownloadDelegate)
+　　　　　　URLSession:task:didCompleteWithError: (NSURLSessionTaskDelegate)
+
+
+■Background Fetch(iOS7+)  /  
+ App Reflesh Tasks (iOS13+)
+
+・用途：ニュース系天気系アプリ等、情報の事前取得
+・App Reflesh Tasks は BackgroundFetch(iOS7+)の後継
+・OSの判断で定期的に実行
+・ユーザーの1日の行動パターンを分析して、適切なタイミングで実行する
+・実行可能時間：　30秒まで
+・実行間隔を指定できる
+・一日を通してアプリを最新にできる
+・実装：
+　　・Background modes : Background fetch
+　　・setMinimumBackgroundFetchIntervalで呼び出しの最短間隔を設定
+　　・application:performFetchWithCompletionHandlerで処理を実装しておく
+
+
+■Processing Tasks (iOS13+)
+・Background modes : Background processing
+
+・用途：天気系アプリ等、情報の事前取得
+　　　　App Reflesh Tasksでは対応できない重たい処理を行いたい場合
+・実行条件を設定ができる
+　　・Wifi接続あり
+　　・充電中
+・CPUMonitorをOFFにできる
+　バックグラウンドでCPUを使い過ぎているAppを自動でKILLすることができる
+・デバイスがアイドル状態でユーザーが使用を開始すると実行中のバックグラウンドタスクを終了する
+・実行可能時間：　数分間に及ぶ実行も可能
+・実装：
+　　・Background modes : Background processing
+　　・Info.plistにIdentifierを登録
+　　・BackgroundTasksをimport
+　　・didFinishLaunchWithOptionsに処理を実装
+
+■Bluetoothのバックグラウンド
+Background modes : Use Bluetooth LE accesoriesをチェック
+behinTBackgroundTaskをTimerで呼び続けるとずっととり続けるらしい。
+
+
+---
+Background選定の制約
 
 ・バッテリー消費の考慮
 ・パフォーマンス　メインアプリとのバランス
@@ -6,28 +113,3 @@ Background1選定の制約
 ・制限時間
 ・実行されない時もある
 ・ユーザー許諾が必要
-
-Background には 3種類ある
-
-Background App Reflesh Task (iOS13+)
-・BackgroundFetchの後継
-・OSの判断で定期的に実行
-・実行時間が30秒まで
-・実行間隔を指定できる
-・一日を通してアプリを最新にできる
-
-Background Notification (iOS7+)
-・サーバー経由で通知を送信して実行
-・通知の許諾の必要がない
-・実行時間が30秒
-・Foreground時は必ず実行
-・バッテリー・通信状況によって実行される
-
-Background Transfer Service (iOS7+)
-・URLSession の Background mode
-・大きなファイル向けの通信
-・アプリと別プロセスでOSが実行（制限時間なし）
-・Background Push 経由でリクエストも可
-
-
-
