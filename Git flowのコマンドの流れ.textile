@@ -3,7 +3,7 @@
 $ vi ~/.gitignore_global
 以下を追加
 .DS_Store
-$ ntf-MacBook:~ ntuf$ git config --global core.excludesfile ~/.gitignore_global #設定を反映
+$ git config --global core.excludesfile ~/.gitignore_global #設定を反映
 
 ■プロジェクト最初
 プロジェクトディレクトリの作成
