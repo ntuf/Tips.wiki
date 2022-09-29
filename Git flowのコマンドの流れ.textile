@@ -89,3 +89,9 @@ $ git push origin main # featureブランチの内容をoriginへアップロー
 $ git log --oneline  #過去の一覧
 $ git reset --hard xxxxxxx #commitidを指定してそこまで戻る
 $ git push -f origin develop # リモートへの反映
+
+ーーー
+■GitLabでプロジェクトを削除する
+プロジェクトを選択し
+Settings - Projectsで
+削除したいプロジェクトのDeleteを押す
