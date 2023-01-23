@@ -39,6 +39,11 @@ $ git branch #現在の位置がdevelopブランチか確認
 $ git branch feature/xxxxx #feature作成
 $ git checkout feature/xxxxx #移動
 
+#ソースコード修正中に一時的に戻して動きを確認したくなったら
+
+git stash -u #一時的にstashする
+git stash apply stash@{0}  #stashした内容を元に戻す
+
 #ソースコードの修正後
 
 $ git add . # サブディレクトリも含めたファイルをインデックス領域へアップ
