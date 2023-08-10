@@ -19,10 +19,10 @@ $ git branch -m master main
 $ git commit -m "initial commit."
 
 # 先ほど作成したGitHubリポジトリのURLをコピー&ペーストして、リモートブランチとして設定
-git remote add origin https://github.com/your-name/project-name.git
+$ git remote add origin https://github.com/your-name/project-name.git
 
 # ローカルのファイルをアップロード
-git push -u origin main
+$ git push -u origin main
 
 ・ mainからdevelopの作成
 
@@ -39,10 +39,12 @@ $ git branch #現在の位置がdevelopブランチか確認
 $ git branch feature/xxxxx #feature作成
 $ git checkout feature/xxxxx #移動
 
-#ソースコード修正中に一時的に戻して動きを確認したくなったら
+■ ソースコード修正中に一時的に戻して動きを確認したくなったら
 
-git stash -u #一時的にstashする
-git stash apply stash@{0}  #stashした内容を元に戻す
+$ git stash -u #一時的にstashする
+$ git stash apply stash@{0}  #stashした内容を元に戻す
+
+$ git switch -d コミット番号
 
 #ソースコードの修正後
 
@@ -90,6 +92,12 @@ $ git push origin main # featureブランチの内容をoriginへアップロー
 
 
 ーーー
+マージ不要で不要なブランチを消す(ローカル)
+git branch -d feature/xxxxxxx
+マージ不要で不要なブランチを消す(リモート)
+git push --delete origin feature/xxxxxxx
+
+ーーー
 ■間違ったブランチを消す
 $ git log --oneline  #過去の一覧
 $ git reset --hard xxxxxxx #commitidを指定してそこまで戻る
@@ -100,3 +108,10 @@ $ git push -f origin develop # リモートへの反映
 プロジェクトを選択し
 Settings - Projectsで
 削除したいプロジェクトのDeleteを押す
+
+ーーー
+■特定のファイルの変更履歴を確認する
+$ git log -p path/to/file.txt
+
+$ git log --word-diff -p path/to/file.txt
+--word-diffを指定すると変更を行内で表してくれる
