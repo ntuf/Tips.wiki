@@ -1,0 +1,39 @@
+■リージョン
+　・基本的にエンドユーザーに近い場所のリージョンを使うとネットワークの遅延を抑えられる
+　　Webサービスだったら、数十ミリ秒間ぐらいの違いなので実感できない程度の違い
+　・リージョンによって使えるサービスが違う場合がある
+　・大阪リージョンは西日本のために設置された、が、だいたい一緒かも
+　・リージョンを変えるのはデータが保存される構成が実装される場所が物理的に変わるので
+　　設定し直しとデータ移行とテストがあるので、あまり動かすことはないかも。
+
+
+■SSH接続
+ssh -i ~/.ssh/***.pem ec2-user@000.000.000.000
+chmod 400 ~/.ssh/***.pem
+400 :読み込みのみ（これが適切）
+600 :書き込みも可能
+
+no mutual signature supported エラーが発生した
+macのアップデートによる影響で、ｓｓｈ方式がバージョンアップされて
+これで解決されたらしい。
+/etc/ssh/sshconfig
+を書き加える
+    HostKeyAlgorithms ssh-rsa
+    PubkeyAcceptedKeyTypes ssh-rsa
+
+■ファイルのダウンロード
+scp -i "xxx.pem" ec2-user@000.000.000.000:/var/www/laravel/storage/logs/laravel.log /User/username/Downloads
+
+
+
+■不正なアクセスキーの使用があったら
+Your AWS Account may be composed! Please review the following notice 
+and take immediate action  to secure your account.
+のメールが来たら。
+
+既存のアクセスキーを無効にする
+新しいアクセスキーを作成する
+.envファイルに追加する
+　これにより最新かつ有効な認証情報を使用するようになる
+サーバを更新する
+　アクセスキーを変更した場合、新しい認証情報がアプリケーションに反映される。
