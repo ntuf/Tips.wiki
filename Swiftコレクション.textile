@@ -1,0 +1,8 @@
+Swiftコレクション
+
+Array
+Settings
+Dictionary
+NSSet
+NSArray
+NSDictionary

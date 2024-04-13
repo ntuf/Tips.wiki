@@ -1,0 +1,40 @@
+■UnityでAndroid実機ステップ実行（プラグイン）
+
+PCと実機を繋ぐ
+
+UnityのProjectSettingsで
+DevelopmentBuildにチェック
+ScriptDebuggingにチェック
+
+Buildしてapkをインストールする
+adb install ***.apk
+
+Android Studioを起動する
+Run > Attach Debugger to Android Process　を選択
+Show All processesをチェックする
+該当のプロセスを選択してOKをクリックする
+
+
+■UnityでAndroid実機ステップ実行（C#）
+
+PCと実機を繋ぐ
+
+UnityのProjectSettingsで
+DevelopmentBuildにチェック
+ScriptDebuggingにチェック
+
+Buildしてapkをインストールする
+adb install ***.apk
+BuildAndRunでもよい(*1)
+
+VisualStudioを起動する
+アタッチしたいプロジェクトを開く
+実行 > プロセスにアタッチ　を選択
+デバッガーをUnityデバッガーを選択する
+UnityPlayerでアプリの名称で探して選択してアタッチが開始
+
+ブレークポイントに止まる。
+
+(*1)注意)
+同一のWifiネットワーク上である必要がある。
+ネットワーク経由でアタッチする為。
