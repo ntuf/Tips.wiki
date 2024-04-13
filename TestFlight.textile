@@ -1,8 +1,0 @@
-TestFlightの招待の仕方
-
-内部テスターで招待しておく。
-テストしたいiPadでAppStoreから「TestFlight」アプリをダウンロード。
-
-
-
-

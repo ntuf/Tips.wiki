@@ -1,8 +1,0 @@
-- stackをインストール
-  - $ brew install haskell-stack
-    - スタックとは
-    - https://qiita.com/KNaito/items/98debf322e08c706fc90
-      - (1) Haskell コンパイラをパソコンにインストールする。
-      - (2) Haskell 製のツールを、ビルドしてパソコンにインストールする。
-      - (3) Haskell で開発する際のプロジェクトを新規作成したり、プロジェクトをビルドしたりする。
-- $ stack setup
