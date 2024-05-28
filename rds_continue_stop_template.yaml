@@ -1,0 +1,225 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: CloudFormation template for auto stop and start RDS instances
+#
+# Metadata
+#
+Metadata:
+  AWS::CloudFormation::Interface:
+    Parameter Groups:
+    - Label:
+      default: CloudWatch Events Configuration
+      Parameters:
+      - StartSchedule
+      - StopSchedule
+    - Label:
+      default: Lambda Configuration
+      Parameters:
+      - TagKey
+      - TagValue
+#
+# Parameters
+#
+Parameters:
+  StartSchedule:
+    Description: Start Datetime format cron
+    Default: 0 17*/6*?*
+    Type: String
+  StopSchedule:
+    Description: Stop Datetime format cron
+    Default: 55 17 */6*?*
+    Type: String
+  TagKey:
+    Description: RDS tag key
+    Default: Production
+    Type: String
+  TagValue:
+    Description: RDS tag value
+    Default: RDSContinueStop
+    Type: String
+#
+# Resources
+#
+Resources:
+  StateSchedulerExecRole:
+  Type: AWS::IAM::Role
+  Properties:
+    Assume RolePolicy Document:
+      Statement:
+      - Effect: Allow
+      Principal:
+      Service:
+      - lambda.amazonaws.com
+      Action:
+      - sts:AssumeRole
+      Path: "/"
+      Policies:
+      - PolicyName: LambdaExecPolicy
+      Policy Document:
+        Statement:
+        - Sid: AccessToCWLog
+          Effect: Allow
+          Action:
+          - logs:CreateLogGroup
+          - logs:CreateLogStream
+          - logs:PutLogEvents
+          Resource: "*"
+          - Sid: AccessTolnstance
+            Effect: Allow
+            Action:
+            - rds:DescribeDBClusters
+            - rds:StartDBCluster
+            - rds:StopDBCluster
+            - rds:DescribeDBInstances
+            - rds:StartDBInstance
+            - rds:StopDBInstance
+            - rds:ListTagsForResource
+            Resource: "*"
+        StartScheduledRule:
+          Type: AWS::Events::Rule
+          Properties:
+            Description: ScheduledRule for start instance
+            ScheduleExpression: !Sub cron(${StartSchedule})
+          State: ENABLED
+          Targets:
+            - Arn: !GetAtt [ StateSchedulerFunction, Arn]
+              Id: StateSchedulerFunction
+        StopScheduled Rule:
+          Type: AWS::Events::Rule
+          Properties:
+            Description: ScheduledRule for stop instance
+            ScheduleExpression: !Sub cron(${StopSchedule})
+            State: ENABLED
+          Targets:
+          - Arn: !GetAtt [ StateSchedulerFunction, Arn ]
+            Id: StateSchedulerFunction
+          PermissionForStartEventsTolnvokeLambda:
+            Type: AWS::Lambda::Permission
+            Properties:
+              FunctionName: !Ref StateSchedulerFunction
+              Action: lambda:InvokeFunction
+              Principal: events.amazonaws.com
+              SourceArn: !GetAtt [ StartScheduledRule, Arn]
+            PermissionForStopEventsTolnvokeLambda:
+              Type: AWS::Lambda::Permission
+              Properties:
+                FunctionName: !Ref StateSchedulerFunction
+                Action: lambda:InvokeFunction
+                Principal: events.amazonaws.com
+                SourceArn: !GetAtt [StopScheduledRule, Arn]
+            StateSchedulerFunction:
+              Type: AWS::Lambda:: Function
+              Properties:
+                Environment:
+                  Variables:
+                    TagKey: !Ref TagKey
+                    TagValue: !Ref TagValue
+                Description: Scheduled RDS stop and start.
+                Handler: index.lambda_handler
+                MemorySize: 128
+                Role: !GetAtt [StateSchedulerExecRole, Arn ]
+                Runtime: python3.6
+                Timeout: 60
+                Code:
+                  ZipFile: |
+                    import boto3
+                    import os
+                    import logging
+                    logger = logging.getLogger(__name__)
+                    logger.setLevel(logging.INFO)
+
+                  TAG_KEY = os.environ['TagKey']
+                  TAG_VALUE = os.environ['TagValue']
+                  RDS = boto3.client('rds')
+
+                  def get_target_rds_clusters():
+                    clusters = RDS.describe_db_clusters()
+                    return [
+                      i for i in clusters['DBClusters']
+                      for tag in RDS.list_tags_for_resource(ResourceName=i['DBClusterArn'])['TagList']
+                      if tag['Key'] == TAG_KEY and tag['Value'] == TAG_VALUE
+                    ]
+
+                  def get_target_rds_instances():
+                    instances = RDS.describe_db_instances()
+                    return [
+                      i for i in instances['DBInstances']
+                      for tag in RDS.list_tags_for_resource(ResourceName=i['DBInstanceArn'])['TagList']
+                      if tag['Key'] == TAG_KEY and tag['Value'] == TAG_VALUE
+                    ]
+
+                  def start_rds_cluster(rds_clusters):
+                    logger.debug('Start RDS clusters')
+                    for cluster in rds_clusters:
+                      try:
+                        if cluster['Status']== 'stopped':
+                          logger.info(RDS.start_db_cluster(DBClusterIdentifier=cluster['DBClusterldentifier']))
+                        else:
+                          logger.info('{} status is not "stopped".format(cluster['DBClusterIdentifier']))
+                      except Exception as e:
+                        logger.error(e)
+
+                  def stop_rds_cluster(rds_clusters):
+                    logger.debug('Stop RDS clusters')
+                    for cluster in rds_clusters:
+                    try:
+                      if cluster['Status'] == 'available':
+                        logger.info(RDS.stop_db_cluster(DBClusterIdentifier=cluster['DBClusterIdentifier']))
+                      else:
+                        logger.info('{} status is not "available"'.format(cluster['DBClusterIdentifier']))
+                    except Exception as e:
+                      logger.error(e)
+                      raise Exception("RDS Cluster Stop Retry")
+
+                  def schedule_rds_cluster(event):
+                    rds_clusters = get_target_rds_clusters()
+                    logger.debug("Target RDS clusters: \n%s" % str(
+                      [(i['DBClusterIdentifier']) for i in rds_clusters]
+                    ))
+
+                    if (r for r in event.get('resources') if r.count('StartScheduledRule') ]:
+                      start_rds_cluster(rds_clusters)
+                    elif [r for r in event.get('resources') if r.count('StopScheduledRule') ]:
+                      stop_rds_cluster(rds_clusters)
+                    
+                  def start_rds_instance(rds_instances):
+                    logger.debug('Start RDS instances')
+                    for instance in rds_instances:
+                      try:
+                        if instance('DBInstanceStatus'] == 'stopped':
+                          logger.info(RDS.start_db_instance(DBInstanceldentifier=instance['DBInstanceIdentifier']))
+                        else:
+                          logger.info('{} status is not "stopped".format(instance['DBInstanceldentifier']))
+                      except Exception as e:
+                        logger.error(e)
+
+                  def stop_rds_instance(rds_instances):
+                    logger.debug('Stop RDS instances')
+                    for instance in rds_instances:
+                      try:
+                        if instance['DBInstanceStatus'] == 'available':
+                          logger.info(RDS.stop_db_instance(DBInstanceIdentifier=instance['DBInstanceldentifier']))
+                        else:
+                          logger.info('{} status is not "available".format(instance['DBInstanceIdentifier']))
+                      except Exception as e:
+                        logger.error(e)
+                        raise Exception("RDS Instance Stop Retry")
+
+                  def schedule_rds_instance(event):
+                    rds_instances = get_target_rds_instances()
+                    logger.debug("Target RDS instances: \n%s" % str(
+                      [(i['DBInstanceldentifier']) for i in rds_instances]
+                    ))
+
+                    if [r for r in event.get('resources') if r.count('StartScheduledRule') ]:
+                      start_rds_instance(rds_instances)
+                    elif [r for r in event.get('resources') if r.count('StopScheduledRule') ]:
+                      stop_rds_instance(rds_instances)
+
+                  def schedule_rds(event):
+                    schedule_rds_cluster(event)
+                    schedule_rds_instance(event)
+
+                  def lambda_handler(event, context):
+                    logger.debug('Started')
+                    schedule_rds(event)
+                    logger.debug('Complete')
