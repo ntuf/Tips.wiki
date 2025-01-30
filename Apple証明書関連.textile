@@ -101,6 +101,10 @@ ADPであれば
 　
 ADEPであれば
 　PPをEditして、作り直したCertificateを選択し直す。それでできたPPが新しくできる。
+　Distribution証明書は3年有効で、PPは一年有効。
+　Distribution証明書の有効期限がプロビジョニングプロファイルの有効期限より短い場合、
+　プロビジョニングプロファイルの有効期限は、Distribution証明書の有効期限までになります。
+　（対処法は、PP更新時に、後1年以内にDistribution証明書が切れそうだったら一緒に更新する？他のpp影響はあるだろう）
 
 ■Apple DistributionとiOS Distributionの違い
 「Apple Distribution」という名前はXcode 11以降で使用する場合で、以前は「iOS Distribution」だった。
