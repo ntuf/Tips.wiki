@@ -22,7 +22,7 @@ LINQ: 簡単なクエリ（Where, Select, OrderBy, ToList）
 
 4. 重要なアルゴリズム
 ソートアルゴリズム: Array.Sort(), List<T>.Sort()
-検索アルゴリズム: 二分探索（Array.BinarySearch(), 手動実装）
+検索アルゴリズム: 二分探索（Array.BinarySearch(int[],int), 手動実装）
 グラフアルゴリズム: DFS, BFS（再帰とループの両方で実装）
 動的計画法: メモ化再帰、テーブルの埋め方
 
@@ -35,3 +35,155 @@ LINQ: 簡単なクエリ（Where, Select, OrderBy, ToList）
 Atcoderの練習問題: まずはEasyから始めて徐々に難易度を上げていく
 他の競技プログラミングサイト: Codeforces, LeetCode, HackerRankでC#を使って問題を解く
 C#に特化した参考書やオンラインチュートリアル: 基礎から応用まで網羅的に学べる教材を使う
+
+
+----
+Atcoder
+ランク
+「エンジニアファーストなんてあったかな？みたいな反応が多いけど、
+「利益を生めるエンジニア」を大事にするということで、
+だいたいAtCoderでいうと緑以上、上位数%くらいが対象」
+
+今年水色か緑を目指す。緑でもいいかも。
+
+
+----
+
+
+
+○■最初の呪文
+
+using System;
+class Prg{
+    public static void Main() {
+    }
+}
+
+■標準入力を得る
+var line = Console.ReadLine()
+
+◯■標準出力する
+Console.WriteLine(line);
+
+◯■if文
+
+
+Listを使うには
+using System.Collections.Generic;
+SelectなどのLinQを使うなら
+using System.Linq;
+
+標準入力を 配列,List化
+
+bool配列とインスタンスを入れている
+bool[] visited = new bool[graph.Length];
+
+string配列
+string[] stra = Console.ReadLine().Split(" ");
+
+intArray配列
+int[] lista = Console.ReadLine().Split(" ").Select(int.Parse).ToArray();
+
+intのListクラス
+List<int> lista = Console.ReadLine().Split(" ").Select(int.Parse).ToList();
+
+    array.Select(int.Parse) 
+    するとIEnumerable<T>(IEnumerable<int>)が返る
+    IEnumerable<T> を List<T>に変換するには .ToList()
+    IEnumerable<T> を T[]に変換するには .ToArray()
+
+    .ToList()や.ToArray()で変換する
+
+・Array操作
+Distinct() 重複要素を削除する
+
+
+・List操作　ListだとArrayより色々できる
+Listの変数定義
+    List<int> ns;
+    List<int>[] graph; List配列
+重複要素を削除する
+    Distinct() 
+最大を取得する
+    list.Max()
+最大のインデックスを取得する
+    list.IndexOf(lista.Max())
+    :list.IndexOf(value)
+最大値をRemoveする
+    lista.RemoveAt(lista.IndexOf(lista.Max()))
+    :list.RemoveAt(index)
+追加する
+    list.Add(value)
+new する
+    List<int> list = new List<int>()
+要素の数
+    list.Count
+
+要素の長さ
+    list.Length()
+
+
+foreachは、配列(array),List、Dictionaryにも使える。
+foreach( id in ids ){
+}
+
+
+
+写経でこれを書けるようにする
+using System;
+using System.Linq;
+class Prg{
+    public void Main() {
+    }
+}
+
+List<int> lista = Console.ReadLine().Split(" ").Select(int.Parse).ToList();
+
+
+--
+
+アルゴリズム	特徴	よく使う場面
+DFS（再帰）	実装が簡単	到達可能性の確認、連結成分
+DFS（ループ）	スタック使うので再帰制限なし	深い再帰でStackOverflowを避けたい時
+BFS	距離の最短、層の探索	幅優先で最短経路や手数を求める問題
+
+
+問題のタイプ	使うアルゴリズム
+「AからBに行けるか」	DFS or BFS
+「AからBまでの最短手数」	BFS
+「グループはいくつあるか」	DFS（連結成分）
+「塗りつぶし」	DFS（Flood Fill）
+「木の探索」	DFS（部分木サイズなど）
+
+--
+
+Array　　　速度：やや遅い　ほぼ使わなくていい
+　変数定義
+    Array val;
+　直接定義
+    ×
+　インスタンス作成
+    Array val = Array.CreateInstance(typeof(int), 3); 
+
+配列（System.Array の派生型）　速度：速い
+　変数定義
+    int[] val;
+　直接定義
+    int[] val = {1, 2, 3};
+　インスタンス作成
+    int[] val = new int[3];
+
+List　　　速度：柔軟だが遅いこともある
+　変数定義
+    List<int> val;
+　直接定義
+    List<int> val = new List<int> { 1, 2, 3 };
+　インスタンス作成
+    List<int> val = new List<int>();
+
+--
+
+■今できるようになったアルゴリズム（復習が必要）
+FizzBuzz
+Listを使った操作
+二分枝探索

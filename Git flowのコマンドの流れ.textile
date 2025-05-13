@@ -109,9 +109,18 @@ $ git push -f origin develop # リモートへの反映
 Settings - Projectsで
 削除したいプロジェクトのDeleteを押す
 
-ーーー
+---
 ■特定のファイルの変更履歴を確認する
 $ git log -p path/to/file.txt
 
 $ git log --word-diff -p path/to/file.txt
 --word-diffを指定すると変更を行内で表してくれる
+
+
+---
+■ネットワークの繋ぎ先を変える
+git remote set-url origin https://xxx/xxx.git
+
+ネットワークの繋ぎ先を確認する
+git remote -v
+

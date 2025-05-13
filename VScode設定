@@ -1,0 +1,38 @@
+■copilotの候補を出さないようにする
+
+コーディングの練習している場合は出したくない。。
+
+copilotを無効化しても意味がない
+設定の
+Editor > inline Suggest > Enable
+のチェックを外す
+
+inlineSuggestで検索すると出てくる
+
+VSCodeの再起動も特に必要なさそう。
+
+---
+
+editor suggest: show unit
+ユニット候補が表示されます
+これ変更してしまっていたがいらないかも
+---
+
+■全角を半角2文字に揃える設定
+    //全角日本語がズレないフォント
+    "editor.fontFamily": "'MyricaMM'",
+    "editor.fontLigatures": false,
+    "editor.fontSize": 14,
+
+
+■abc Suggest が鬱陶しい
+[abc]
+"editor.wordBasedSuggestions": false
+か
+メニューをナビゲートするには、「-」をクリックしますFile > Preferences > Settings（またはCtrl「+」を押します,）。
+Show Words上部の検索ボックスに入力してください
+設定のチェックを外すEditor > Suggest: Show Words
+
+■metaキーを使えるようにする
+Terminal > Integrated: Mac Option Is Meta
+をチェックする

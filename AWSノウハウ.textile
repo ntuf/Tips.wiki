@@ -25,6 +25,8 @@ macのアップデートによる影響で、ｓｓｈ方式がバージョン�
 ■ファイルのダウンロード
 scp -i "xxx.pem" ec2-user@000.000.000.000:/var/www/laravel/storage/logs/laravel.log /User/username/Downloads
 
+-r　が必要な場合もある。
+scp -i "xxx.pem" -r ec2-user@000.000.000.000:/var/www/laravel/storage/logs/laravel.log /User/username/Downloads
 
 ■特定の文字列を含むファイルのリストを出力
 grep 文字列 -rl パス
@@ -98,3 +100,19 @@ Nameタグで名前もつけておく
 
 ■CPU使用率を見る
 topコマンド
+
+
+■ファイル表示コマンド
+less 閲覧で一番多機能　ファイルの末尾を表示する
+　fキー 1ページ下へ
+　bキー 1ページ上へ
+　/文字列　入力すると検索できる
+　nキー  検索した文字の次のマッチへ
+  Nキー  検索した文字の前のマッチへ
+　gキー　ファイルの先頭へ
+　Gキー　ファイルの末尾へ
+more lessの前のもの
+cat　ファイルが全部表示される
+tail ログファイルの末尾を表示する
+→
+短いファイルの閲覧はcat、それ以外は閲覧はless, 編集はvi, 監視はtail がベスト

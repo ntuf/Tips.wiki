@@ -1,0 +1,13 @@
+
+
+Unityで
+Application.persistentDataPathのファイルを保存した時の保存先
+
+Android Studio の　DeviceManager の DeviceFileExplorerで確認できる
+
+/data/data/{PackageName}/files/
+かまたは
+/storage/emulated/0/Android/data/{PackageName}/files/
+
+
+

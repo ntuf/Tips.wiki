@@ -1,0 +1,10 @@
+
+
+これらはGUIの設計パターン
+MVVM
+MVP
+MVC
+
+
+Clean Architecture
+DDD
