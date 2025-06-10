@@ -144,7 +144,7 @@ List<int> lista = Console.ReadLine().Split(" ").Select(int.Parse).ToList();
 アルゴリズム    特徴    よく使う場面
 DFS（再帰）     実装が簡単  到達可能性の確認、連結成分
 DFS（ループ）   スタック使うので再帰制限なし    深い再帰でStackOverflowを避けたい時
-BFS	距離の最短、層の探索    幅優先で最短経路や手数を求める問題
+BFS	　　　　　　距離の最短、層の探索    幅優先で最短経路や手数を求める問題
 
 
 問題のタイプ	使うアルゴリズム
