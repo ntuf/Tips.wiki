@@ -39,6 +39,29 @@ $ git branch #現在の位置がdevelopブランチか確認
 $ git branch feature/xxxxx #feature作成
 $ git checkout feature/xxxxx #移動
 
+
+■ コードの変更の反映
+変更をステージ
+$ git add ファイル名
+$ git add ディレクトリ名
+$ git add .　　すべて
+ステージングされたファイルの一覧を見る
+$ git status
+ステージングされたファイルの差分を確認する
+$ git diff --cached
+ステージングされたファイルを取り消す
+$ git restore --staged ファイル名
+$ git restore --staged ディレクトリ名
+$ git restore .  すべて
+コミットをする
+$ git commit -m "コミットメッセージ"
+直前のコミットを無かった事にする
+$ git reset --soft HEAD^
+--soft：ワークディレクトリの内容はそのままでコミットを取り消す
+--hard：コミット取り消した上でワークディレクトリの内容も書き換える
+プッシュする
+$ git push
+
 ■ ソースコード修正中に一時的に戻して動きを確認したくなったら
 
 $ git stash -u #一時的にstashする

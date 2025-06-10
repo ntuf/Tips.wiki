@@ -8,12 +8,12 @@ class prg{
         graph[a].Add(b);
         graph[b].Add(a);
     }
-    static void dfs(int node){
+    static void DFS(int node){
         if(visited[node]) return;
         visited[node] = true;
-        Console.WriteLine($"node:{node}");
-        foreach(var neigbor in graph[node]){
-            dfs(neigbor);
+        Console.WriteLine($"visited:{node}");
+        foreach(var neighbor in graph[node]){
+            DFS(neighbor);
         }
     }
     static void Main(){

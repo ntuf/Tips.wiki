@@ -47,9 +47,7 @@ Atcoder
 
 今年水色か緑を目指す。緑でもいいかも。
 
-
 ----
-
 
 
 ○■最初の呪文
@@ -68,7 +66,7 @@ Console.WriteLine(line);
 
 ◯■if文
 
-
+■ライブラリ
 Listを使うには
 using System.Collections.Generic;
 SelectなどのLinQを使うなら
@@ -95,9 +93,13 @@ List<int> lista = Console.ReadLine().Split(" ").Select(int.Parse).ToList();
 
     .ToList()や.ToArray()で変換する
 
-・Array操作
+・Arrayクラス操作
 Distinct() 重複要素を削除する
+Array.BinarySearch(int[],int)
 
+・配列操作
+　Add,Countなどは使えないListなら使える
+    arr.Lenght;
 
 ・List操作　ListだとArrayより色々できる
 Listの変数定義
@@ -119,7 +121,6 @@ new する
     List<int> list = new List<int>()
 要素の数
     list.Count
-
 要素の長さ
     list.Length()
 
@@ -127,8 +128,6 @@ new する
 foreachは、配列(array),List、Dictionaryにも使える。
 foreach( id in ids ){
 }
-
-
 
 写経でこれを書けるようにする
 using System;
@@ -140,13 +139,12 @@ class Prg{
 
 List<int> lista = Console.ReadLine().Split(" ").Select(int.Parse).ToList();
 
-
 --
 
-アルゴリズム	特徴	よく使う場面
-DFS（再帰）	実装が簡単	到達可能性の確認、連結成分
-DFS（ループ）	スタック使うので再帰制限なし	深い再帰でStackOverflowを避けたい時
-BFS	距離の最短、層の探索	幅優先で最短経路や手数を求める問題
+アルゴリズム    特徴    よく使う場面
+DFS（再帰）     実装が簡単  到達可能性の確認、連結成分
+DFS（ループ）   スタック使うので再帰制限なし    深い再帰でStackOverflowを避けたい時
+BFS	距離の最短、層の探索    幅優先で最短経路や手数を求める問題
 
 
 問題のタイプ	使うアルゴリズム
@@ -158,13 +156,14 @@ BFS	距離の最短、層の探索	幅優先で最短経路や手数を求める
 
 --
 
-Array　　　速度：やや遅い　ほぼ使わなくていい
+Array　　　速度：やや遅い　★ほぼ使わなくていい
 　変数定義
     Array val;
 　直接定義
     ×
 　インスタンス作成
     Array val = Array.CreateInstance(typeof(int), 3); 
+
 
 配列（System.Array の派生型）　速度：速い
 　変数定義
@@ -195,9 +194,9 @@ FizzBuzz
 Listを使った操作
 二分枝探索
 DFS 深さ優先探索　再帰
+DFS 深さ優先探索　ループ
 
 ■これから
-DFS 深さ優先探索　ループ
 BFS 幅優先探索
 
 
