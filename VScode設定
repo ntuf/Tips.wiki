@@ -36,3 +36,9 @@ Show Words上部の検索ボックスに入力してください
 ■metaキーを使えるようにする
 Terminal > Integrated: Mac Option Is Meta
 をチェックする
+
+■zshをデフォルトにする
+"terminal.integrated.defaultProfile.osx": "zsh"
+
+■git が読めなかったのでパスを設定した
+"git.path": "/opt/homebrew/bin/git"

@@ -12,15 +12,39 @@ UNIX　サーバー等の大規模システム向けだった。
     └── Linux系　Linuxカーネルを使ったディストリビューション。オープンソース
           ├── Debian
           │     ├── Ubuntu
+          │     ├── RaspberryPy（Raspbian）
           │     └── Linux Mint
           ├── RedHat
           │     ├── CentOS
+          │     ├── Amazon Linux
           │     └── Fedora
           ├── SUSE
           │     └── openSUSE
           ├── Slackware
           ├── Gentoo
           └── Arch Linux
+
+「普通のクラウドWeb開発」なら Amazon Linux か Ubuntu
+「企業システム」なら RHEL系（RHEL, Rocky, Alma）
+「特殊インフラ」なら FreeBSD　
+「Windowsアプリ必須」なら Windows Server
+
+特殊インフラとは
+ネットワーク機器系
+    ルーターやVPNサーバー（IPsec / OpenVPN / WireGuard）
+    ファイアウォール（pfSense, OPNsense）
+    ロードバランサーやリバースプロキシ（HAProxy＋FreeBSD）
+ストレージ系
+    NAS / SANサーバー（TrueNAS / FreeNAS）
+    iSCSIターゲットやZFSベースのストレージ提供
+セキュリティ・監視系
+    IDS/IPS（侵入検知・防御システム）
+    セキュリティゲートウェイ
+ログ収集・監視プラットフォーム（syslog集中管理など）
+通信プラットフォーム
+    VoIP / PBX（Asterisk等）
+    CDNノード（NetflixのOpen Connect ApplianceのFreeBSD利用例が有名）
+
 
 UnixのプログラムをLinuxで動かすことができます。その理由は以下の通りです。
 

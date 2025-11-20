@@ -1,7 +1,7 @@
 {
-    "editor.inlineSuggest.edits.codeShifting": true,
     "editor.screenReaderAnnounceInlineSuggestion": false,
     "editor.inlineSuggest.syntaxHighlightingEnabled": false,
     "editor.inlineSuggest.suppressSuggestions": true,
-    "editor.inlineSuggest.enabled": false
+    "editor.inlineSuggest.enabled": false,
+    "editor.inlineSuggest.edits.allowCodeShifting": "always"
 }

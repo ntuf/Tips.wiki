@@ -2,7 +2,7 @@ using System;
 
 class prg{
     static void Main(){
-        int[] val = {2,4,6,8,12};
+        int[] val = [2,4,6,8,12];
         int target = int.Parse(Console.ReadLine());
         if(bs(target, val)){
             Console.WriteLine("ヒットしました");

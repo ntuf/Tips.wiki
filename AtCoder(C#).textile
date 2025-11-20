@@ -47,6 +47,8 @@ Atcoder
 
 今年水色か緑を目指す。緑でもいいかも。
 
+茶、緑、水色の順に難しい
+緑でも上位15%ぐらい
 ----
 
 
@@ -80,7 +82,10 @@ bool[] visited = new bool[graph.Length];
 string配列
 string[] stra = Console.ReadLine().Split(" ");
 
-intArray配列
+1文字ずつのstring配列に変える
+Console.ReadLine().ToCharArray();
+
+int配列
 int[] lista = Console.ReadLine().Split(" ").Select(int.Parse).ToArray();
 
 intのListクラス
@@ -123,6 +128,7 @@ new する
     list.Count
 要素の長さ
     list.Length()
+    listのlengthはカッコがつく
 
 
 foreachは、配列(array),List、Dictionaryにも使える。
@@ -138,6 +144,41 @@ class Prg{
 }
 
 List<int> lista = Console.ReadLine().Split(" ").Select(int.Parse).ToList();
+
+
+■String str
+str = str.Substring(a,b);　a位置　b文字数
+str.Replace("quick", "clever") //quick をclever に変換
+str = str.Replace("a","b");
+
+str.Remove(4, 6) // 4文字目から6文字分を削除
+str = str.Remove(1,2);
+
+str.Insert(40, "white ") // 40文字目に"white "を挿入
+str = str.Insert(1,"i");
+
+str.Substring(0, 9)
+s2 = String.Copy(s1); // 文字列s1の複製を作成し、s2に代入する
+
+stringから1文字切り抜く
+char removed = str[removeIndex];
+
+長さ
+str.Length  
+stringのlengthはカッコはいらない
+
+
+■StringBuilder sb
+sb.append(a); 追加する
+sb.Remove(a,b);  a位置　b文字数
+sb.Insert(a,b); a位置 b 挿入したい文字列
+sb.Remove(4, 6); 4文字目から6文字分を削除
+
+SubstringとString.Copyはstringbuilderにはない。
+
+SubstringToStringのオーバーロードで代替できる
+ToString(int startIndex, int length)
+
 
 --
 
@@ -189,14 +230,13 @@ List　　　速度：柔軟だが遅いこともある
 
 --
 
-■今できるようになったアルゴリズム（復習が必要）
+■今できるようになったアルゴリズム（復習が必要）旧課題
 FizzBuzz
 Listを使った操作
 二分枝探索
-DFS 深さ優先探索　再帰
+DFS(depth-first search) 深さ優先探索　再帰 （深すぎるとスタックオーバーフローしてしまう）
 DFS 深さ優先探索　ループ
-
-■これから
 BFS 幅優先探索
 
-
+■新課題
+アルゴリズムを使って解いてみる
